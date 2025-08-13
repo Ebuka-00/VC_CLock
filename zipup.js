@@ -40,3 +40,28 @@
   render();
   start();
 })();
+(() => {
+  const d = document.getElementById('stopwatchDisplay');
+  const startBtn = document.getElementById('startBtn');
+  const stopBtn  = document.getElementById('stopBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  let id = null, s = 0;
+  const pad = n => String(n).padStart(2,'0');
+  const render = () => {
+    const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+    d.textContent = `${pad(h)}:${pad(m)}:${pad(sec)}`;
+  };
+
+  const start = () => { if (!id) id = setInterval(()=>{ s++; render(); }, 1000); };
+  const stop  = () => { clearInterval(id); id = null; };
+  const reset = () => { stop(); s = 0; render(); };
+
+  startBtn.addEventListener('click', start);
+  stopBtn.addEventListener('click', stop);
+  resetBtn.addEventListener('click', reset);
+
+  render();
+  // auto-start on open if you want:
+  // start();
+})();

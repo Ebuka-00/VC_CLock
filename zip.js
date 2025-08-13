@@ -14,3 +14,13 @@
   renderClock();
   setInterval(renderClock, 1000);
 })();
+(() => {
+  const el = document.getElementById('clock');
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const d = new Date();
+    el.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  };
+  tick();
+  setInterval(tick, 1000);
+})();
