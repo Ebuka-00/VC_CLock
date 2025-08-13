@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VC Clock - Set Alarm</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="alarm-page">
+    <header>
+        <h1>⏰ VC Clock</h1>
+        <p>Set Your Alarm</p>
+    </header>
+
+    <main class="alarm-container">
+        <label for="alarmTime">Select Time:</label>
+        <input type="time" id="alarmTime" required>
+
+        <label for="alarmSound">Choose Alarm Sound:</label>
+        <input type="file" id="alarmSound" accept="audio/*">
+
+        <button id="setAlarmBtn">Set Alarm</button>
+        <button id="stopAlarmBtn" class="stop-btn" disabled>Stop Alarm</button>
+
+        <p id="alarmStatus">No alarm set</p>
+    </main>
+
+    <script src="yah.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Alarm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="alarm-page">
+  <div class="container">
+    <h1>Set Alarm</h1>
+    
+    <label for="alarmTime">Choose Time:</label>
+    <input type="time" id="alarmTime">
+
+    <button id="setAlarmBtn">Set Alarm</button>
+    <p id="status"></p>
+
+    <audio id="alarmSound" src="alarm.mp3" preload="auto"></audio>
+    <button id="stopAlarmBtn" style="display:none;">Stop Alarm</button>
+  </div>
+
+  <script src="yah.js"></script>
+</body>
+</html>
